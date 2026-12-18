@@ -147,4 +147,3 @@ permissions:
     - read:confluence-content.all
     - read:page:confluence
     - read:graph:issue:jira
-    - read:graph:confluence
