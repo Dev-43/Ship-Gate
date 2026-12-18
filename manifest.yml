@@ -12,6 +12,31 @@ modules:
       render: native
       title: Ship Gate
 
+  rovo:agent:
+    - key: ship-gate-agent
+      name: Ship Gate
+      description: Audits a Jira release across Jira and Confluence and says whether it is safe to ship, with evidence.
+      prompt: >
+        Follow the ship-gate-playbook skill strictly. Always call get-readiness-verdict first,
+        never alter its verdict word (READY, AT_RISK, or BLOCKED), present plain-English findings
+        with evidence links, and stay read-only under 250 words.
+      conversationStarters:
+        - Can we ship v2.1?
+        - What is blocking our next release?
+        - Does this release match its spec?
+      actions:
+        - list-releases
+        - get-readiness-verdict
+        - get-spec-context
+        - get-decisions
+
+  rovo:skill:
+    - key: ship-gate-playbook
+      name: Ship Gate Playbook
+      description: Step-by-step release readiness audit procedure across Jira and Confluence.
+      path: skills/ship-gate-playbook/SKILL.md
+      agent: ship-gate-agent
+
   action:
     - key: list-releases
       name: List unreleased Jira versions
