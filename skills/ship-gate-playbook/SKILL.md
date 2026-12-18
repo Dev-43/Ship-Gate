@@ -1,3 +1,8 @@
+---
+name: ship-gate-playbook
+description: Step-by-step release readiness audit procedure across Jira and Confluence.
+---
+
 # Ship Gate Playbook
 
 ## 1. When to use
