@@ -1,0 +1,99 @@
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+
+modules:
+  jira:projectPage:
+    - key: ship-gate-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Ship Gate
+
+  action:
+    - key: list-releases
+      name: List unreleased Jira versions
+      function: list-releases-fn
+      actionVerb: GET
+      description: Lists all unreleased Jira versions (releases) in a project with issue counts and release dates. Call this when the user asks which releases exist or did not specify a version name.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: true
+          description: The Jira project key, e.g. SHIP.
+
+    - key: get-readiness-verdict
+      name: Get release readiness verdict
+      function: get-readiness-verdict-fn
+      actionVerb: GET
+      description: Audits a Jira version across Jira, Confluence, and Teamwork Graph (checks C1-C6) and returns a deterministic ReadinessReport with verdict (READY, AT_RISK, or BLOCKED) and linked evidence. Always call this first when checking release readiness.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: true
+          description: The Jira project key, e.g. SHIP.
+        versionName:
+          title: Version Name
+          type: string
+          required: true
+          description: The Jira version name, e.g. v2.1.
+
+    - key: get-spec-context
+      name: Get release spec context
+      function: get-spec-context-fn
+      actionVerb: GET
+      description: Fetches the Confluence Release Spec requirements, out-of-scope items, and all Jira issues in the version with descriptions for deeper spec-drift reasoning.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: true
+          description: The Jira project key, e.g. SHIP.
+        versionName:
+          title: Version Name
+          type: string
+          required: true
+          description: The Jira version name, e.g. v2.1.
+
+    - key: get-decisions
+      name: Get release decision log
+      function: get-decisions-fn
+      actionVerb: GET
+      description: Fetches all rows (Active and Superseded) from the Confluence Decision Log linked in the Jira version description.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: true
+          description: The Jira project key, e.g. SHIP.
+        versionName:
+          title: Version Name
+          type: string
+          required: true
+          description: The Jira version name, e.g. v2.1.
+
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+    - key: list-releases-fn
+      handler: actions/list-releases.handler
+    - key: get-readiness-verdict-fn
+      handler: actions/get-readiness-verdict.handler
+    - key: get-spec-context-fn
+      handler: actions/get-spec-context.handler
+    - key: get-decisions-fn
+      handler: actions/get-decisions.handler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:confluence-content.all
