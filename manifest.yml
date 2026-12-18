@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/df9b291e-bfab-4e71-8f74-8f8474637e53
   runtime:
     name: nodejs22.x
 
@@ -15,11 +15,13 @@ modules:
   rovo:agent:
     - key: ship-gate-agent
       name: Ship Gate
-      description: Audits a Jira release across Jira and Confluence and says whether it is safe to ship, with evidence.
+      description: Audits a Jira release across Jira and Confluence and says whether
+        it is safe to ship, with evidence.
       prompt: >
-        Follow the ship-gate-playbook skill strictly. Always call get-readiness-verdict first,
-        never alter its verdict word (READY, AT_RISK, or BLOCKED), present plain-English findings
-        with evidence links, and stay read-only under 250 words.
+        Follow the ship-gate-playbook skill strictly. Always call
+        get-readiness-verdict first, never alter its verdict word (READY,
+        AT_RISK, or BLOCKED), present plain-English findings with evidence
+        links, and stay read-only under 250 words.
       conversationStarters:
         - Can we ship v2.1?
         - What is blocking our next release?
@@ -32,16 +34,19 @@ modules:
 
   rovo:skill:
     - key: ship-gate-playbook
-      name: Ship Gate Playbook
-      description: Step-by-step release readiness audit procedure across Jira and Confluence.
-      path: skills/ship-gate-playbook/SKILL.md
-      agent: ship-gate-agent
+      source:
+        dir: skills/ship-gate-playbook
+      dependencies:
+        tools:
+          - list-releases
+          - get-readiness-verdict
+          - get-spec-context
+          - get-decisions
 
   rovo:mcp:
     - key: ship-gate-mcp
       name: Ship Gate MCP
-      description: Read-only Jira release readiness tools across Jira, Confluence, and Teamwork Graph.
-      actions:
+      tools:
         - list-releases
         - get-readiness-verdict
         - get-spec-context
@@ -52,7 +57,9 @@ modules:
       name: List unreleased Jira versions
       function: list-releases-fn
       actionVerb: GET
-      description: Lists all unreleased Jira versions (releases) in a project with issue counts and release dates. Call this when the user asks which releases exist or did not specify a version name.
+      description: Lists all unreleased Jira versions (releases) in a project with
+        issue counts and release dates. Call this when the user asks which
+        releases exist or did not specify a version name.
       inputs:
         projectKey:
           title: Project Key
@@ -62,9 +69,12 @@ modules:
 
     - key: get-readiness-verdict
       name: Get release readiness verdict
-      function: get-readiness-verdict-fn
+      function: get-verdict-fn
       actionVerb: GET
-      description: Audits a Jira version across Jira, Confluence, and Teamwork Graph (checks C1-C6) and returns a deterministic ReadinessReport with verdict (READY, AT_RISK, or BLOCKED) and linked evidence. Always call this first when checking release readiness.
+      description: Audits a Jira version across Jira, Confluence, and Teamwork Graph
+        (checks C1-C6) and returns a deterministic ReadinessReport with verdict
+        (READY, AT_RISK, or BLOCKED) and linked evidence. Always call this first
+        when checking release readiness.
       inputs:
         projectKey:
           title: Project Key
@@ -81,7 +91,9 @@ modules:
       name: Get release spec context
       function: get-spec-context-fn
       actionVerb: GET
-      description: Fetches the Confluence Release Spec requirements, out-of-scope items, and all Jira issues in the version with descriptions for deeper spec-drift reasoning.
+      description: Fetches the Confluence Release Spec requirements, out-of-scope
+        items, and all Jira issues in the version with descriptions for deeper
+        spec-drift reasoning.
       inputs:
         projectKey:
           title: Project Key
@@ -98,7 +110,8 @@ modules:
       name: Get release decision log
       function: get-decisions-fn
       actionVerb: GET
-      description: Fetches all rows (Active and Superseded) from the Confluence Decision Log linked in the Jira version description.
+      description: Fetches all rows (Active and Superseded) from the Confluence
+        Decision Log linked in the Jira version description.
       inputs:
         projectKey:
           title: Project Key
@@ -116,7 +129,7 @@ modules:
       handler: resolvers/index.handler
     - key: list-releases-fn
       handler: actions/list-releases.handler
-    - key: get-readiness-verdict-fn
+    - key: get-verdict-fn
       handler: actions/get-readiness-verdict.handler
     - key: get-spec-context-fn
       handler: actions/get-spec-context.handler
@@ -132,5 +145,6 @@ permissions:
     - read:jira-work
     - read:jira-user
     - read:confluence-content.all
+    - read:page:confluence
     - read:graph:issue:jira
     - read:graph:confluence
