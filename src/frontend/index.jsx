@@ -23,7 +23,7 @@ const SEVERITY_APPEARANCE = {
 };
 
 const VERDICT_APPEARANCE = {
-  READY: 'confirmation',
+  READY: 'success',
   AT_RISK: 'warning',
   BLOCKED: 'error'
 };
