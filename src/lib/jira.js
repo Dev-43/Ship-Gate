@@ -13,12 +13,28 @@ function escapeJql(value) {
 function extractBaseUrl(selfUrl) {
   if (!selfUrl || typeof selfUrl !== 'string') return '';
   try {
-    const origin = new URL(selfUrl).origin;
-    if (origin && origin !== 'null') cachedBaseUrl = origin;
-    return origin;
+    const parsed = new URL(selfUrl);
+    // Forge API gateway returns api.atlassian.com/ex/jira/<cloudId>, not the browser site URL.
+    if (!parsed.origin || parsed.origin === 'null' || parsed.hostname === 'api.atlassian.com') return '';
+    cachedBaseUrl = parsed.origin;
+    return parsed.origin;
   } catch {
     return '';
   }
+}
+
+async function resolveSiteBaseUrl(requestJira = defaultRequestJira) {
+  if (cachedBaseUrl) return cachedBaseUrl;
+  try {
+    const res = await requestJira(api.route`/rest/api/3/serverInfo`);
+    if (res.ok) {
+      const info = await res.json();
+      return extractBaseUrl(info?.baseUrl);
+    }
+  } catch {
+    // Fall back to relative /browse/<key> if serverInfo fails
+  }
+  return '';
 }
 
 function getIssueUrl(key, selfUrl) {
@@ -60,6 +76,7 @@ async function getVersion(projectKey, versionName, requestJira = defaultRequestJ
 
 async function getVersionIssues(projectKey, versionName, requestJira = defaultRequestJira) {
   if (!projectKey || !versionName) return [];
+  await resolveSiteBaseUrl(requestJira);
   const jql = `project = "${escapeJql(projectKey)}" AND fixVersion = "${escapeJql(versionName)}"`;
   const fields = ['summary', 'status', 'priority', 'assignee', 'labels', 'description', 'issuelinks'];
   const issues = [];
@@ -129,8 +146,10 @@ async function listUnreleasedVersions(projectKey, requestJira = defaultRequestJi
 
 module.exports = {
   adfToPlainText,
+  extractBaseUrl,
   getIssueUrl,
   getVersion,
   getVersionIssues,
-  listUnreleasedVersions
+  listUnreleasedVersions,
+  resolveSiteBaseUrl
 };

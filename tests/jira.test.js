@@ -88,6 +88,11 @@ test('getVersionIssues paginates with nextPageToken and builds issue URLs', asyn
   assert.equal(getIssueUrl('SHIP-999'), 'https://demo.atlassian.net/browse/SHIP-999');
 });
 
+test('getIssueUrl ignores api.atlassian.com gateway URLs', () => {
+  const url = getIssueUrl('SHIP-4', 'https://api.atlassian.com/ex/jira/abc/rest/api/3/issue/10004');
+  assert.ok(!url.includes('api.atlassian.com'), `unexpected gateway url: ${url}`);
+});
+
 test('listUnreleasedVersions returns only unreleased versions with done counts', async () => {
   const mockJira = async (path) => {
     const routeStr = path?.value_ || String(path);
