@@ -46,10 +46,10 @@
   > And you cannot talk it out of the verdict. When I ask it to just say it is fine, Ship Gate refuses — the deterministic verdict is the source of truth.
 
 ### `clip4.mp4` — Evidence Click-Through (1:35–2:00)
-- **Start URL:** Same Rovo panel
+- **Start URL:** Tab 1 (`.../SHIP/apps/df9b291e-bfab-4e71-8f74-8f8474637e53`) — click **Check release** on **Ship Gate** tab
 - **Mouse actions:**
-  1. `1:35–1:46` — Click the **`Decision Log`** chip/link in Rovo's reply. Pause **2s** on row **`D1`**.
-  2. `1:47–2:00` — Switch back and click **`SHIP-4`** (`https://one-atlas-h7k5e.atlassian.net/browse/SHIP-4`). Slowly hover over **`Add SSO login`** and **`Fix versions: v2.1`**. Pause **2s**.
+  1. `1:35–1:46` — Click the **`Decision Log`** link in the `SHIP-4 conflicts with decision D1` row. Pause **2s** on row **`D1`** (`Drop SSO from v2.1`).
+  2. `1:47–2:00` — Switch back to Tab 1 and click **`SHIP-4`** (or open **`SHIP-4`** from Tab 2 **`SHIP` List**). Slowly hover over **`Add SSO login`** and **`Fix versions: v2.1`**. Pause **2s**.
 - **Post-edit FX:** **0.3s cross-dissolve** between `Decision Log` and `SHIP-4`; gentle **1.15× zoom** on `Fix versions: v2.1`.
 - **Narration:**
   > Every single finding links straight to the source Jira issue and the exact Confluence page, so engineers can verify the conflict in one click.
