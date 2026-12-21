@@ -4,12 +4,12 @@
 - **Tagline:** Cross-product release readiness auditor across Jira, Confluence, and Teamwork Graph.
 - **Category:** Apps for Software Teams
 - **Bonus Prizes:**
-  - Best Agents (`rovo:agent` + `rovo:skill` + `action`)
-  - Best Atlassian MCP (`rovo:mcp` — include only if Day-1 go/no-go passed)
-  - Best Teamwork Graph (`requestTeamworkGraph` C6 — include only if Day-1 go/no-go passed)
+  - Best Agents (`rovo:agent` + `rovo:skill` + `action`) — **verified live**
+  - Best Atlassian MCP (`rovo:mcp` module deployed — check box only if verified in Rovo Studio)
+  - Best Teamwork Graph (`requestTeamworkGraph` C6 code included — currently degrades cleanly into `checksSkipped`; do not claim live TWG unless persisted Cypher query is registered)
 
 ## Description
-Ship Gate is a read-only Forge app that audits an unreleased Jira version across Jira, Confluence, and the Teamwork Graph and returns a deterministic verdict (`READY`, `AT_RISK`, or `BLOCKED`) with linked evidence for every finding. Teams can run the exact same audit from a Rovo agent (`Ship Gate`), a Jira project page tab (`Ship Gate`), or a Rovo MCP tool set (`ship-gate-mcp`).
+Ship Gate is a read-only Forge app that audits an unreleased Jira version across Jira, Confluence, and the Teamwork Graph and returns a deterministic verdict (`READY`, `AT_RISK`, or `BLOCKED`) with linked evidence for every finding. Teams can run the exact same audit from a Rovo agent (`Ship Gate`) or a Jira project page tab (`Ship Gate`), with the four read-only actions also exposed via `rovo:mcp` (`ship-gate-mcp`). Eligible for **Runs on Atlassian** — zero data stored, zero `asApp` calls, `19/19` unit tests passing.
 
 ## How It Meets the Technology Requirement
 Built on the Atlassian Forge Node.js runtime (`nodejs22.x`) with `api.asUser()` exclusively:
