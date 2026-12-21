@@ -6,6 +6,9 @@ Eligible for **Runs on Atlassian** • **Read-only** • **Zero data stored**.
 
 ---
 
+## Demo Video
+Watch the 2m 14s demo: https://youtu.be/G87JGUnXd_0
+
 ## Screenshots
 
 | Jira Project Page (`BLOCKED`) | Rovo Agent (`BLOCKED` + Refusal) |
