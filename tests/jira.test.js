@@ -82,10 +82,10 @@ test('getVersionIssues paginates with nextPageToken and builds issue URLs', asyn
 
   const issues = await getVersionIssues('SHIP', 'v2.1', mockJira);
   assert.equal(issues.length, 2);
-  assert.equal(issues[0].url, 'https://demo.atlassian.net/browse/SHIP-101');
+  assert.equal(issues[0].url, 'https://demo.atlassian.net/jira/software/projects/SHIP/issues/SHIP-101');
   assert.equal(issues[0].description, 'Export CSV');
   assert.equal(issues[1].assignee, null);
-  assert.equal(getIssueUrl('SHIP-999'), 'https://demo.atlassian.net/browse/SHIP-999');
+  assert.equal(getIssueUrl('SHIP-999'), 'https://demo.atlassian.net/jira/software/projects/SHIP/issues/SHIP-999');
 });
 
 test('getIssueUrl ignores api.atlassian.com gateway URLs', () => {

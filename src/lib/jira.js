@@ -39,7 +39,11 @@ async function resolveSiteBaseUrl(requestJira = defaultRequestJira) {
 
 function getIssueUrl(key, selfUrl) {
   const base = extractBaseUrl(selfUrl) || cachedBaseUrl;
-  return base ? `${base}/browse/${key}` : `/browse/${key}`;
+  const projectKey = String(key || '').split('-')[0];
+  const path = /^[A-Z][A-Z0-9_]*-\d+$/i.test(String(key || ''))
+    ? `/jira/software/projects/${projectKey}/issues/${key}`
+    : `/browse/${key}`;
+  return base ? `${base}${path}` : path;
 }
 
 function adfToPlainText(node) {
